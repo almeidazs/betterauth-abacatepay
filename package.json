@@ -1,0 +1,29 @@
+{
+	"name": "better-auth-abacatepay",
+	"version": "0.1.0",
+	"description": "AbacatePay provider for Better Auth",
+	"type": "module",
+	"exports": {
+		".": {
+			"types": "./dist/index.d.ts",
+			"default": "./dist/index.js"
+		}
+	},
+	"files": [
+		"dist"
+	],
+	"sideEffects": false,
+	"devDependencies": {
+		"@biomejs/biome": "^2.3.11",
+		"@types/bun": "latest",
+		"tsup": "^8.5.1"
+	},
+	"peerDependencies": {
+		"better-auth": "^1.4.10"
+	},
+	"scripts": {
+		"build": "tsup src/index.ts --format esm --dts --clean",
+		"prepublishOnly": "bun run build",
+		"biome:check": "bunx biome check --write . && clear"
+	}
+}
